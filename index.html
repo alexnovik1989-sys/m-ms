@@ -349,7 +349,48 @@
       <input id="manualComment" type="text" placeholder="Комментарий">
       <button class="btn" id="manualAdd" type="button">Добавить</button>
     </div>
+<div class="admin-section" id="allScheduleSection">
+  <h4>Всё расписание</h4>
+  <p class="small">Все брони и записи: подтверждённые, ожидающие и блокировки.</p>
+  <button class="btn" id="allScheduleToggleBtn" type="button">Показать всё расписание</button>
 
+  <div id="allScheduleFilters" style="display:none; margin-top:10px;">
+    <div class="row2">
+      <div>
+        <label for="filterFrom">Дата с</label>
+        <input type="date" id="filterFrom">
+      </div>
+      <div>
+        <label for="filterTo">Дата по</label>
+        <input type="date" id="filterTo">
+      </div>
+    </div>
+    <div class="row2">
+      <div>
+        <label for="filterHall">Зал</label>
+        <select id="filterHall">
+          <option value="all">Все</option>
+          <option value="1">Зал 1</option>
+          <option value="2">Зал 2</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterType">Статус</label>
+        <select id="filterType">
+          <option value="all">Все</option>
+          <option value="pending">Ожидают</option>
+          <option value="confirmed">Подтверждены</option>
+          <option value="admin">Блокировки</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn secondary" id="allScheduleRefreshBtn" type="button" style="margin-top:8px;">Обновить</button>
+    <button class="btn secondary" id="allScheduleCsvBtn" type="button" style="margin-top:8px;">Скачать CSV</button>
+  </div>
+
+  <div class="schedule-stats" id="allScheduleStats" style="margin-top:10px;"></div>
+  <div id="allScheduleList" style="max-height:460px; overflow:auto;"></div>
+</div>
     <div class="admin-section" id="localTools">
       <h4>Локальная копия расписания</h4>
       <p class="small">
