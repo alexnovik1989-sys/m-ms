@@ -210,6 +210,64 @@
   .hour-checks input { width: auto; margin: 0; }
   .hour-checks label.disabled { opacity: .45; cursor: not-allowed; }
 
+  /* Стили для раздела «Всё расписание» */
+  .schedule-date-block {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+  }
+  .schedule-date-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .schedule-row {
+    padding: 7px 0;
+    border-top: 1px dashed #eee;
+    font-size: 12px;
+  }
+  .schedule-row-main {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .schedule-hall { font-weight: 700; }
+  .schedule-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .schedule-badge.pending { background: var(--pending); color: #5a4300; }
+  .schedule-badge.confirmed { background: var(--busy); color: #555; }
+  .schedule-badge.admin { background: #e9e4de; color: #7a6f65; }
+  .schedule-row-info {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #555;
+    margin-top: 3px;
+  }
+  .schedule-row-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 5px;
+  }
+  .schedule-row-actions button {
+    border: 1px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .schedule-row-actions button.ok { border-color: #9cc9ab; color: var(--ok); }
+  .schedule-row-actions button.reject { border-color: #e0b4ae; color: #b3261e; }
+  .schedule-stats { font-size: 12px; color: #555; margin-bottom: 8px; }
+
   /* Модальное окно */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,.42);
@@ -240,62 +298,6 @@
     font-size: 13px; z-index: 2000;
     box-shadow: 0 4px 18px rgba(0,0,0,.25);
   }
-  .schedule-date-block {
-  margin-bottom: 10px;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 8px;
-}
-.schedule-date-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-size: 13px;
-}
-.schedule-row {
-  padding: 7px 0;
-  border-top: 1px dashed #eee;
-  font-size: 12px;
-}
-.schedule-row-main {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-.schedule-hall { font-weight: 700; }
-.schedule-badge {
-  font-size: 10px;
-  padding: 2px 6px;
-  border-radius: 6px;
-  font-weight: 600;
-}
-.schedule-badge.pending { background: var(--pending); color: #5a4300; }
-.schedule-badge.confirmed { background: var(--busy); color: #555; }
-.schedule-badge.admin { background: #e9e4de; color: #7a6f65; }
-.schedule-row-info {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  color: #555;
-  margin-top: 3px;
-}
-.schedule-row-actions {
-  display: flex;
-  gap: 6px;
-  margin-top: 5px;
-}
-.schedule-row-actions button {
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 8px;
-  padding: 4px 9px;
-  font-size: 11px;
-  cursor: pointer;
-}
-.schedule-row-actions button.ok { border-color: #9cc9ab; color: var(--ok); }
-.schedule-row-actions button.reject { border-color: #e0b4ae; color: #b3261e; }
-.schedule-stats { font-size: 12px; color: #555; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -405,48 +407,51 @@
       <input id="manualComment" type="text" placeholder="Комментарий">
       <button class="btn" id="manualAdd" type="button">Добавить</button>
     </div>
-<div class="admin-section" id="allScheduleSection">
-  <h4>Всё расписание</h4>
-  <p class="small">Все брони и записи: подтверждённые, ожидающие и блокировки.</p>
-  <button class="btn" id="allScheduleToggleBtn" type="button">Показать всё расписание</button>
 
-  <div id="allScheduleFilters" style="display:none; margin-top:10px;">
-    <div class="row2">
-      <div>
-        <label for="filterFrom">Дата с</label>
-        <input type="date" id="filterFrom">
-      </div>
-      <div>
-        <label for="filterTo">Дата по</label>
-        <input type="date" id="filterTo">
-      </div>
-    </div>
-    <div class="row2">
-      <div>
-        <label for="filterHall">Зал</label>
-        <select id="filterHall">
-          <option value="all">Все</option>
-          <option value="1">Зал 1</option>
-          <option value="2">Зал 2</option>
-        </select>
-      </div>
-      <div>
-        <label for="filterType">Статус</label>
-        <select id="filterType">
-          <option value="all">Все</option>
-          <option value="pending">Ожидают</option>
-          <option value="confirmed">Подтверждены</option>
-          <option value="admin">Блокировки</option>
-        </select>
-      </div>
-    </div>
-    <button class="btn secondary" id="allScheduleRefreshBtn" type="button" style="margin-top:8px;">Обновить</button>
-    <button class="btn secondary" id="allScheduleCsvBtn" type="button" style="margin-top:8px;">Скачать CSV</button>
-  </div>
+    <!-- Всё расписание -->
+    <div class="admin-section" id="allScheduleSection">
+      <h4>Всё расписание</h4>
+      <p class="small">Все брони и записи: подтверждённые, ожидающие и блокировки.</p>
+      <button class="btn" id="allScheduleToggleBtn" type="button">Показать всё расписание</button>
 
-  <div class="schedule-stats" id="allScheduleStats" style="margin-top:10px;"></div>
-  <div id="allScheduleList" style="max-height:460px; overflow:auto;"></div>
-</div>
+      <div id="allScheduleFilters" style="display:none; margin-top:10px;">
+        <div class="row2">
+          <div>
+            <label for="filterFrom">Дата с</label>
+            <input type="date" id="filterFrom">
+          </div>
+          <div>
+            <label for="filterTo">Дата по</label>
+            <input type="date" id="filterTo">
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="filterHall">Зал</label>
+            <select id="filterHall">
+              <option value="all">Все</option>
+              <option value="1">Зал 1</option>
+              <option value="2">Зал 2</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterType">Статус</label>
+            <select id="filterType">
+              <option value="all">Все</option>
+              <option value="pending">Ожидают</option>
+              <option value="confirmed">Подтверждены</option>
+              <option value="admin">Блокировки</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn secondary" id="allScheduleRefreshBtn" type="button" style="margin-top:8px;">Обновить</button>
+        <button class="btn secondary" id="allScheduleCsvBtn" type="button" style="margin-top:8px;">Скачать CSV</button>
+      </div>
+
+      <div class="schedule-stats" id="allScheduleStats" style="margin-top:10px;"></div>
+      <div id="allScheduleList" style="max-height:460px; overflow:auto;"></div>
+    </div>
+
     <div class="admin-section" id="localTools">
       <h4>Локальная копия расписания</h4>
       <p class="small">
@@ -515,6 +520,14 @@ function toast(msg) {
   el.textContent = msg;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 2200);
+}
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 // ================== VK BRIDGE ==================
@@ -797,8 +810,7 @@ async function submitClientBooking() {
     return;
   }
 
-  // группируем по залам: одна группа — один зал (проще для учёта)
-  // если выбраны слоты в разных залах — создаём отдельные группы
+  // группируем по залам: одна группа — один зал
   const byHall = {};
   chosen.forEach(c => {
     if (!byHall[c.hall]) byHall[c.hall] = [];
@@ -828,6 +840,7 @@ async function submitClientBooking() {
     selected.clear();
     await loadSlotsAndRender();
     if (isAdmin) await loadPendingAndRender();
+    refreshAllScheduleIfOpen();
 
     document.getElementById("clientForm").style.display = "none";
     document.getElementById("summary").style.display = "none";
@@ -918,8 +931,8 @@ function renderPending() {
     div.className = "pending-item";
     div.innerHTML = `
       <div><strong>${formatHuman(g.date)}</strong> · Зал: ${halls} · ${hours}</div>
-      <div>${g.name || "Без имени"} · ${g.phone || "—"}</div>
-      ${g.comment ? `<div class="small">${g.comment}</div>` : ""}
+      <div>${escapeHtml(g.name) || "Без имени"} · ${escapeHtml(g.phone) || "—"}</div>
+      ${g.comment ? `<div class="small">${escapeHtml(g.comment)}</div>` : ""}
       <div class="pending-actions">
         <button class="ok" data-action="confirm" data-group="${g.groupId}">Подтвердить</button>
         <button class="reject" data-action="reject" data-group="${g.groupId}">Отклонить</button>
@@ -941,6 +954,298 @@ function renderManualHours() {
     label.innerHTML = `<input type="checkbox" value="${h}" ${busy ? "disabled" : ""}> ${pad(h)}:00`;
     container.appendChild(label);
   }
+}
+
+// ================== ВСЁ РАСПИСАНИЕ ==================
+let allScheduleSlots = [];
+let allScheduleVisible = false;
+const scheduleFilters = { from: "", to: "", hall: "all", type: "all" };
+
+async function fetchAllSlots() {
+  if (API_URL) {
+    try {
+      const r = await fetch(`${API_URL}/slots/all`);
+      if (r.ok) {
+        const j = await r.json();
+        return j.slots || [];
+      }
+    } catch (e) { /* пробуем следующий вариант */ }
+
+    const r2 = await fetch(`${API_URL}/slots`);
+    if (!r2.ok) throw new Error("Ошибка загрузки всего расписания");
+    const j2 = await r2.json();
+    return j2.slots || [];
+  }
+  return localSlots.slice();
+}
+
+function groupSlots(slots) {
+  const map = new Map();
+  slots.forEach(s => {
+    if (!map.has(s.groupId)) {
+      map.set(s.groupId, {
+        groupId: s.groupId,
+        date: s.date,
+        hall: s.hall,
+        hours: new Set(),
+        type: s.type || "pending",
+        name: s.name || "",
+        phone: s.phone || "",
+        comment: s.comment || "",
+        vkUserId: s.vkUserId || null,
+        createdAt: s.createdAt || ""
+      });
+    }
+    const g = map.get(s.groupId);
+    g.hours.add(s.hour);
+    if (s.type) g.type = s.type;
+    if (!g.name && s.name) g.name = s.name;
+    if (!g.phone && s.phone) g.phone = s.phone;
+    if (!g.comment && s.comment) g.comment = s.comment;
+  });
+  return Array.from(map.values()).map(g => ({
+    ...g,
+    hours: Array.from(g.hours).sort((a, b) => a - b)
+  }));
+}
+
+function renderAllSchedule() {
+  const wrap = document.getElementById("allScheduleList");
+  const statsEl = document.getElementById("allScheduleStats");
+  if (!wrap || !statsEl) return;
+
+  const groups = groupSlots(allScheduleSlots);
+  const f = scheduleFilters;
+
+  const filtered = groups.filter(g => {
+    if (f.from && g.date < f.from) return false;
+    if (f.to && g.date > f.to) return false;
+    if (f.hall !== "all" && Number(f.hall) !== Number(g.hall)) return false;
+    if (f.type !== "all" && g.type !== f.type) return false;
+    return true;
+  });
+
+  const stat = { pending: 0, confirmed: 0, admin: 0 };
+  filtered.forEach(g => { if (stat[g.type] !== undefined) stat[g.type]++; });
+
+  statsEl.innerHTML =
+    `Записей: <strong>${filtered.length}</strong> · ` +
+    `ожидают: <strong>${stat.pending}</strong> · ` +
+    `подтверждено: <strong>${stat.confirmed}</strong> · ` +
+    `блокировок: <strong>${stat.admin}</strong>`;
+
+  if (!filtered.length) {
+    wrap.innerHTML = `<p class="small">Записей по выбранным фильтрам нет.</p>`;
+    return;
+  }
+
+  filtered.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    if (a.hall !== b.hall) return a.hall - b.hall;
+    return (a.hours[0] || 0) - (b.hours[0] || 0);
+  });
+
+  const byDate = new Map();
+  filtered.forEach(g => {
+    if (!byDate.has(g.date)) byDate.set(g.date, []);
+    byDate.get(g.date).push(g);
+  });
+
+  wrap.innerHTML = "";
+  const todayYMD = toYMD(new Date());
+
+  byDate.forEach((groupsForDate, date) => {
+    const dateBlock = document.createElement("div");
+    dateBlock.className = "schedule-date-block";
+
+    const header = document.createElement("div");
+    header.className = "schedule-date-header";
+    header.innerHTML = `
+      <span><strong>${formatHuman(date)}</strong>${date === todayYMD ? ' <span class="small">(сегодня)</span>' : ''}</span>
+      <button class="link-btn" type="button" data-goto-date="${date}" style="font-size:11px;">Открыть день</button>
+    `;
+    dateBlock.appendChild(header);
+
+    groupsForDate.forEach(g => {
+      const hours = g.hours;
+      const range = hours.length > 1
+        ? `${pad(hours[0])}:00–${pad(hours[hours.length - 1] + 1)}:00 (${hours.length} ч)`
+        : `${pad(hours[0])}:00–${pad(hours[0] + 1)}:00`;
+
+      const typeLabel = g.type === "pending" ? "Ожидает"
+        : g.type === "confirmed" ? "Подтверждено"
+        : "Блокировка";
+
+      const row = document.createElement("div");
+      row.className = "schedule-row";
+      row.innerHTML = `
+        <div class="schedule-row-main">
+          <span class="schedule-hall">Зал ${g.hall}</span>
+          <span class="schedule-time">${range}</span>
+          <span class="schedule-badge ${g.type}">${typeLabel}</span>
+        </div>
+        <div class="schedule-row-info">
+          ${g.name ? `<span>${escapeHtml(g.name)}</span>` : ""}
+          ${g.phone ? `<span>${escapeHtml(g.phone)}</span>` : ""}
+          ${g.comment ? `<span>${escapeHtml(g.comment)}</span>` : ""}
+        </div>
+        <div class="schedule-row-actions">
+          ${g.type === "pending" ? `
+            <button type="button" class="ok" data-all-action="confirm" data-group="${g.groupId}">Подтвердить</button>
+            <button type="button" class="reject" data-all-action="reject" data-group="${g.groupId}">Отклонить</button>
+          ` : `
+            <button type="button" data-all-action="free" data-group="${g.groupId}">Освободить</button>
+          `}
+        </div>
+      `;
+      dateBlock.appendChild(row);
+    });
+
+    wrap.appendChild(dateBlock);
+  });
+}
+
+async function loadAllSchedule() {
+  const list = document.getElementById("allScheduleList");
+  const statsEl = document.getElementById("allScheduleStats");
+  if (list) list.innerHTML = `<p class="small">Загрузка…</p>`;
+  try {
+    allScheduleSlots = await fetchAllSlots();
+  } catch (e) {
+    console.error(e);
+    if (list) list.innerHTML = `<p class="small">Не удалось загрузить расписание.</p>`;
+    if (statsEl) statsEl.textContent = "";
+    return;
+  }
+  renderAllSchedule();
+}
+
+async function refreshAllScheduleIfOpen() {
+  if (!allScheduleVisible) return;
+  try {
+    allScheduleSlots = await fetchAllSlots();
+    renderAllSchedule();
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function gotoDate(ymd) {
+  selectedDate = ymd;
+  const [y, m] = ymd.split("-").map(Number);
+  viewYear = y;
+  viewMonth = m - 1;
+
+  selected.clear();
+  resetClientSuccess();
+  document.getElementById("selectedDateLabel").textContent = formatHuman(ymd);
+  document.getElementById("manualDate").textContent = formatHuman(ymd);
+  renderCalendar();
+  loadSlotsAndRender();
+  if (isAdmin) loadPendingAndRender();
+}
+
+function exportAllScheduleCsv() {
+  const groups = groupSlots(allScheduleSlots);
+  groups.sort((a, b) => {
+    if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+    if (a.hall !== b.hall) return a.hall - b.hall;
+    return (a.hours[0] || 0) - (b.hours[0] || 0);
+  });
+
+  const rows = [["Дата", "Зал", "Часы", "Статус", "Имя", "Телефон", "Комментарий", "VK ID"]];
+  groups.forEach(g => {
+    const hours = g.hours.map(h => `${pad(h)}:00`).join(" ");
+    rows.push([
+      g.date,
+      "Зал " + g.hall,
+      hours,
+      g.type,
+      g.name,
+      g.phone,
+      g.comment,
+      g.vkUserId || ""
+    ]);
+  });
+
+  const csv = rows
+    .map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";"))
+    .join("\r\n");
+
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `studio_schedule_${toYMD(new Date())}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function initAllScheduleControls() {
+  const toggleBtn = document.getElementById("allScheduleToggleBtn");
+  const filtersBox = document.getElementById("allScheduleFilters");
+  if (!toggleBtn || !filtersBox) return;
+
+  toggleBtn.addEventListener("click", async () => {
+    allScheduleVisible = !allScheduleVisible;
+    filtersBox.style.display = allScheduleVisible ? "block" : "none";
+    toggleBtn.textContent = allScheduleVisible ? "Скрыть всё расписание" : "Показать всё расписание";
+    if (allScheduleVisible) {
+      await loadAllSchedule();
+    }
+  });
+
+  const fromEl = document.getElementById("filterFrom");
+  const toEl = document.getElementById("filterTo");
+  const hallEl = document.getElementById("filterHall");
+  const typeEl = document.getElementById("filterType");
+
+  const applyFilters = () => {
+    scheduleFilters.from = fromEl.value || "";
+    scheduleFilters.to = toEl.value || "";
+    scheduleFilters.hall = hallEl.value;
+    scheduleFilters.type = typeEl.value;
+    renderAllSchedule();
+  };
+
+  [fromEl, toEl, hallEl, typeEl].forEach(el => {
+    if (!el) return;
+    el.addEventListener("change", applyFilters);
+    el.addEventListener("input", applyFilters);
+  });
+
+  document.getElementById("allScheduleRefreshBtn").addEventListener("click", loadAllSchedule);
+  document.getElementById("allScheduleCsvBtn").addEventListener("click", exportAllScheduleCsv);
+
+  document.getElementById("allScheduleList").addEventListener("click", async e => {
+    const gotoBtn = e.target.closest("[data-goto-date]");
+    if (gotoBtn) {
+      gotoDate(gotoBtn.dataset.gotoDate);
+      toast("Открыт день " + formatHuman(gotoBtn.dataset.gotoDate));
+      return;
+    }
+
+    const actionBtn = e.target.closest("[data-all-action]");
+    if (!actionBtn) return;
+    const action = actionBtn.dataset.allAction;
+    const groupId = actionBtn.dataset.group;
+
+    try {
+      if (action === "confirm") {
+        await updateGroup(groupId, { type: "confirmed" });
+        toast("Подтверждено");
+      } else if (action === "reject" || action === "free") {
+        await deleteGroup(groupId);
+        toast(action === "reject" ? "Отклонено" : "Слот освобождён");
+      }
+      await loadAllSchedule();
+      await loadSlotsAndRender();
+      if (isAdmin) await loadPendingAndRender();
+    } catch (err) {
+      console.error(err);
+      toast("Ошибка операции");
+    }
+  });
 }
 
 // ================== МОДАЛКА ==================
@@ -990,7 +1295,6 @@ function openSlotModal(hall, hour) {
   const timeStr = `${pad(hour)}:00–${pad(hour + 1)}:00`;
 
   if (!existing) {
-    // Свободный слот: админ может заблокировать или оформить бронь
     openModal(`Зал ${hall} · ${dateStr} · ${timeStr}`, `
       <label>Имя клиента</label>
       <input id="mName" type="text" placeholder="Имя">
@@ -1017,6 +1321,7 @@ function openSlotModal(hall, hour) {
           closeModal();
           await loadSlotsAndRender();
           if (isAdmin) await loadPendingAndRender();
+          refreshAllScheduleIfOpen();
           toast("Бронь добавлена");
         } catch (e) { err.textContent = "Ошибка сохранения."; }
       });
@@ -1030,6 +1335,7 @@ function openSlotModal(hall, hour) {
           closeModal();
           await loadSlotsAndRender();
           if (isAdmin) await loadPendingAndRender();
+          refreshAllScheduleIfOpen();
           toast("Час заблокирован");
         } catch (e) { err.textContent = "Ошибка сохранения."; }
       });
@@ -1037,7 +1343,6 @@ function openSlotModal(hall, hour) {
     return;
   }
 
-  // Слот занят
   const typeLabel = existing.type === "pending" ? "Ожидает подтверждения"
     : existing.type === "confirmed" ? "Подтверждённая бронь"
     : "Блокировка администратора";
@@ -1056,9 +1361,9 @@ function openSlotModal(hall, hour) {
 
   openModal(`Зал ${hall} · ${dateStr} · ${timeStr}`, `
     <div class="small" style="margin-bottom:8px;">${typeLabel}</div>
-    <div><strong>${existing.name || "—"}</strong></div>
-    <div class="small">${existing.phone || "—"}</div>
-    ${existing.comment ? `<div class="small">${existing.comment}</div>` : ""}
+    <div><strong>${escapeHtml(existing.name) || "—"}</strong></div>
+    <div class="small">${escapeHtml(existing.phone) || "—"}</div>
+    ${existing.comment ? `<div class="small">${escapeHtml(existing.comment)}</div>` : ""}
     <div style="margin-top:10px;">${actions}</div>
     <div class="error" id="mError"></div>
   `, body => {
@@ -1070,6 +1375,7 @@ function openSlotModal(hall, hour) {
           closeModal();
           await loadSlotsAndRender();
           await loadPendingAndRender();
+          refreshAllScheduleIfOpen();
           toast("Заявка подтверждена");
         } catch (e) { err.textContent = "Ошибка."; }
       });
@@ -1079,6 +1385,7 @@ function openSlotModal(hall, hour) {
           closeModal();
           await loadSlotsAndRender();
           await loadPendingAndRender();
+          refreshAllScheduleIfOpen();
           toast("Заявка отклонена");
         } catch (e) { err.textContent = "Ошибка."; }
       });
@@ -1089,6 +1396,7 @@ function openSlotModal(hall, hour) {
           closeModal();
           await loadSlotsAndRender();
           await loadPendingAndRender();
+          refreshAllScheduleIfOpen();
           toast("Слот освобождён");
         } catch (e) { err.textContent = "Ошибка."; }
       });
@@ -1113,17 +1421,17 @@ async function init() {
   await loadSlotsAndRender();
   if (isAdmin) await loadPendingAndRender();
 
-  // Календарь
+  initAllScheduleControls();
+
   document.getElementById("calPrev").addEventListener("click", () => shiftMonth(-1));
   document.getElementById("calNext").addEventListener("click", () => shiftMonth(1));
 
-  // Обновить
   document.getElementById("refreshBtn").addEventListener("click", async () => {
     await loadSlotsAndRender();
     if (isAdmin) await loadPendingAndRender();
+    refreshAllScheduleIfOpen();
   });
 
-  // Клик по слотам (делегирование)
   document.getElementById("halls").addEventListener("click", e => {
     const slot = e.target.closest(".slot");
     if (!slot) return;
@@ -1147,7 +1455,6 @@ async function init() {
     updateSummary();
   });
 
-  // Клиентская отправка
   document.getElementById("submitBtn").addEventListener("click", submitClientBooking);
   document.getElementById("againBtn").addEventListener("click", () => {
     resetClientSuccess();
@@ -1156,7 +1463,6 @@ async function init() {
     updateSummary();
   });
 
-  // Админ-кнопка
   document.getElementById("adminToggle").addEventListener("click", () => {
     if (isAdmin) {
       isAdmin = false;
@@ -1170,10 +1476,8 @@ async function init() {
     }
   });
 
-  // Админ: смена зала в ручной форме
   document.getElementById("manualHall").addEventListener("change", renderManualHours);
 
-  // Админ: ручное добавление
   document.getElementById("manualAdd").addEventListener("click", async () => {
     if (!selectedDate) { toast("Выберите дату"); return; }
     const hall = Number(document.getElementById("manualHall").value);
@@ -1181,7 +1485,6 @@ async function init() {
       .map(i => Number(i.value)).sort((a, b) => a - b);
     if (!hours.length) { toast("Выберите часы"); return; }
 
-    // проверка свободности
     for (const h of hours) {
       if (findSlot(hall, h)) { toast(`Час ${pad(h)}:00 уже занят`); return; }
     }
@@ -1205,6 +1508,7 @@ async function init() {
       document.getElementById("manualComment").value = "";
       await loadSlotsAndRender();
       await loadPendingAndRender();
+      refreshAllScheduleIfOpen();
       toast("Добавлено");
     } catch (e) {
       console.error(e);
@@ -1212,7 +1516,6 @@ async function init() {
     }
   });
 
-  // Админ: кнопки в списке заявок
   document.getElementById("pendingList").addEventListener("click", async e => {
     const btn = e.target.closest("button[data-action]");
     if (!btn) return;
@@ -1228,13 +1531,13 @@ async function init() {
       }
       await loadPendingAndRender();
       await loadSlotsAndRender();
+      refreshAllScheduleIfOpen();
     } catch (err) {
       console.error(err);
       toast("Ошибка операции");
     }
   });
 
-  // Экспорт / импорт (локальный режим)
   document.getElementById("localTools").style.display = API_URL ? "none" : "block";
 
   document.getElementById("exportBtn").addEventListener("click", () => {
@@ -1259,6 +1562,7 @@ async function init() {
         saveLocal();
         loadSlotsAndRender();
         loadPendingAndRender();
+        refreshAllScheduleIfOpen();
         toast("Импортировано");
       } catch (err) {
         toast("Ошибка импорта JSON");
@@ -1266,7 +1570,6 @@ async function init() {
     });
   });
 
-  // Модалка закрытие
   document.getElementById("modalClose").addEventListener("click", closeModal);
   document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target.id === "modalOverlay") closeModal();
