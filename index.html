@@ -240,6 +240,62 @@
     font-size: 13px; z-index: 2000;
     box-shadow: 0 4px 18px rgba(0,0,0,.25);
   }
+  .schedule-date-block {
+  margin-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+.schedule-date-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.schedule-row {
+  padding: 7px 0;
+  border-top: 1px dashed #eee;
+  font-size: 12px;
+}
+.schedule-row-main {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.schedule-hall { font-weight: 700; }
+.schedule-badge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.schedule-badge.pending { background: var(--pending); color: #5a4300; }
+.schedule-badge.confirmed { background: var(--busy); color: #555; }
+.schedule-badge.admin { background: #e9e4de; color: #7a6f65; }
+.schedule-row-info {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #555;
+  margin-top: 3px;
+}
+.schedule-row-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+}
+.schedule-row-actions button {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.schedule-row-actions button.ok { border-color: #9cc9ab; color: var(--ok); }
+.schedule-row-actions button.reject { border-color: #e0b4ae; color: #b3261e; }
+.schedule-stats { font-size: 12px; color: #555; margin-bottom: 8px; }
 </style>
 </head>
 <body>
